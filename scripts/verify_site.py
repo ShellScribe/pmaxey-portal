@@ -11,10 +11,10 @@ class Parser(HTMLParser):
         a=dict(attrs)
         if "id" in a: self.ids.append(a["id"])
         for k in ("src","href"):
-            if a.get(k,"").startswith("assets/"): self.local.append(a[k])
+            if a.get(k,"").startswith("desktop-assets/"): self.local.append(a[k])
         if tag=="iframe": self.frames.append(a)
 p=Parser(); p.feed(s)
-paths=set(p.local+re.findall(r"url\(['\"]?(assets/[^)'\"]+)",s))
+paths=set(p.local+re.findall(r"url\(['\"]?(desktop-assets/[^)'\"]+)",s))
 assert len(p.ids)==len(set(p.ids)), "Duplicate IDs"
 assert len(p.frames)==1 and p.frames[0]["src"]=="about:blank", "Must not auto-load a site"
 assert p.frames[0].get("referrerpolicy")=="no-referrer"
