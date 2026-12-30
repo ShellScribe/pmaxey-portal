@@ -85,8 +85,6 @@ body{background-color:#151617;background-size:100% 94svh;background-position:cen
 .about-window p{margin:0 0 10px}
 .about-window h2{margin:0 0 9px;font-size:17px;line-height:1.25}
 .about-window .ok{display:block;margin:13px auto 0;min-width:90px;padding:4px 12px}
-.phone-controls{display:none}
-@media(max-width:620px) and (orientation:portrait){.phone-controls{position:absolute;top:1.2svh;left:50%;transform:translateX(-50%);z-index:5;background:#e6d8ae;color:#000;border:2px solid;border-color:#f2ecd7 #58431b #58431b #f2ecd7;padding:3px;display:flex;align-items:flex-start;gap:6px;max-width:94vw;flex-wrap:wrap;justify-content:center}.phone-controls button,.phone-controls a{font-size:14px;line-height:20px;padding:11px 14px;background:#e6d8ae;color:#000;border:2px solid;border-color:#f2ecd7 #58431b #58431b #f2ecd7;text-decoration:none}.phone-controls [hidden]{display:none}.phone-controls button:active{border-color:#58431b #f2ecd7 #f2ecd7 #58431b}.phone-controls a:focus-visible,.phone-controls button:focus-visible{outline:2px dotted #222}}
 html{height:100%;overflow:clip}body{height:100svh;min-height:100svh;overflow:clip}
 </style></head>
 <body>
@@ -119,7 +117,6 @@ html{height:100%;overflow:clip}body{height:100svh;min-height:100svh;overflow:cli
 </div></div><button class="power-hit" id="power" aria-label="Toggle monitor power" aria-pressed="true"><span class="sr-only">Monitor power</span></button></div>
 <div class="keyboard-tray" aria-hidden="true"></div>
 <img class="keyboard" src="desktop-assets/keyboard-98.png" alt="" aria-hidden="true">
-<div class="phone-controls classic" aria-label="Mobile desktop controls"><button id="phone-favorites" aria-expanded="false" aria-controls="phone-sky">Favorites</button><button id="phone-sky" hidden>Skycatcher</button><a id="phone-open" hidden href="https://skycatcher.space/" target="_blank" rel="noopener noreferrer">Open Skycatcher</a></div>
 <script>
 (()=>{const $=id=>document.getElementById(id),glass=$('glass'),desktop=$('desktop'),win=$('browser'),task=$('task'),menu=$('menu'),start=$('start'),monitor=$('monitor');let scale=1,closed=false,off=false,drag=null,refreshTimer;
 function fit(){scale=glass.clientWidth/800;desktop.style.transform='scale('+scale+','+(glass.clientHeight/600)+')'}
@@ -143,14 +140,12 @@ fav.onclick=()=>toggleFavorites(favoritesList.hidden);
 fav.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();toggleFavorites(true,true)}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.favorite-wrap'))toggleFavorites(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!favoritesList.hidden){toggleFavorites(false);fav.focus({preventScroll:true})}});
-function navigate(url){clearTimeout(refreshTimer);currentURL=url;$('address').value=url;$('open-site').hidden=url!==homeURL;$('phone-open').hidden=url!==homeURL;toggleFavorites(false);
+function navigate(url){clearTimeout(refreshTimer);currentURL=url;$('address').value=url;$('open-site').hidden=url!==homeURL;toggleFavorites(false);
  if(url===homeURL&&!win.classList.contains('site-open')){win.style.left='';win.style.top='';win.classList.add('site-open')}
  $('status').textContent=url===homeURL?'Opening Skycatcher…':'Done';site.src=url;
  if(url===homeURL)refreshTimer=setTimeout(()=>{$('status').textContent='Skycatcher · Open in new tab if needed'},12000)}
 site.addEventListener('load',()=>{clearTimeout(refreshTimer);$('status').textContent=currentURL===homeURL?'Skycatcher · Internet':'Done'});
 $('fav-sky').onclick=()=>navigate(homeURL);
-$('phone-favorites').onclick=()=>{const shown=$('phone-sky').hidden;$('phone-sky').hidden=!shown;$('phone-favorites').setAttribute('aria-expanded',String(shown))};
-$('phone-sky').onclick=()=>{if(win.hidden)open();navigate(homeURL);$('phone-sky').hidden=true;$('phone-favorites').setAttribute('aria-expanded','false')};
 $('refresh').onclick=()=>navigate(currentURL);$('home').onclick=()=>navigate('about:blank');
 $('power').onclick=()=>{off=!off;monitor.classList.toggle('off',off);desktop.inert=off;$('power').setAttribute('aria-pressed',String(!off))};
 function tick(){$('clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}tick();setInterval(tick,15000)

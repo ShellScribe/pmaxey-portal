@@ -20,8 +20,9 @@ assert len(p.frames)==1 and p.frames[0]["src"]=="about:blank", "Must not auto-lo
 assert p.frames[0].get("referrerpolicy")=="no-referrer"
 assert "allow-top-navigation" not in p.frames[0].get("sandbox","")
 assert "https://skycatcher.space/" in s and 'id="fav-sky"' in s
-assert 'id="phone-sky"' in s and 'id="about"' in s
+assert 'phone-controls' not in s and 'phone-favorites' not in s and 'phone-open' not in s
+assert 'id="about"' in s
 for path in sorted(paths): assert (root/path).is_file(),f"Missing asset: {path}"
 assert not any(x.suffix.lower() in (".wav",".mp3",".ogg",".mid",".exe") for x in root.rglob("*")),"Unexpected soundtrack/installer"
 assert not (root/"docs").exists() and not (root/"scripts").exists(),"Private docs leaked"
-print(f"PASS: static HTML, {len(paths)} local assets, blank initial iframe, Favorites, mobile controls, credits; no audio/installers")
+print(f"PASS: static HTML, {len(paths)} local assets, blank initial iframe, CRT-only Favorites, credits; no audio/installers")
