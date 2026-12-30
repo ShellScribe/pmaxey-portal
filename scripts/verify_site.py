@@ -22,6 +22,14 @@ assert "allow-top-navigation" not in p.frames[0].get("sandbox","")
 assert "https://skycatcher.space/" in s and 'id="fav-sky"' in s
 assert 'phone-controls' not in s and 'phone-favorites' not in s and 'phone-open' not in s
 assert 'id="about"' in s
+assert 'rel="canonical" href="https://pmaxey.com/"' in s
+assert 'property="og:image" content="https://pmaxey.com/desktop-assets/social-preview.jpg"' in s
+assert 'name="twitter:card" content="summary_large_image"' in s
+assert '<a class="favorite-entry" id="fav-sky" href="https://skycatcher.space/"' in s
+assert (root/"desktop-assets/social-preview.jpg").is_file()
+assert (root/"desktop-assets/favicon.svg").is_file()
+assert "Sitemap: https://pmaxey.com/sitemap.xml" in (root/"robots.txt").read_text()
+assert "<loc>https://pmaxey.com/</loc>" in (root/"sitemap.xml").read_text()
 for path in sorted(paths): assert (root/path).is_file(),f"Missing asset: {path}"
 assert not any(x.suffix.lower() in (".wav",".mp3",".ogg",".mid",".exe") for x in root.rglob("*")),"Unexpected soundtrack/installer"
 assert not (root/"docs").exists() and not (root/"scripts").exists(),"Private docs leaked"
