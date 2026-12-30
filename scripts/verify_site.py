@@ -28,6 +28,9 @@ assert 'name="twitter:card" content="summary_large_image"' in s
 assert '<a class="favorite-entry" id="fav-sky" href="https://skycatcher.space/"' in s
 assert (root/"desktop-assets/social-preview.jpg").is_file()
 assert (root/"desktop-assets/favicon.svg").is_file()
+assert (root/"favicon.ico").read_bytes()[:4]==b"\x00\x00\x01\x00"
+for icon in ("favicon-crt-v2.svg","favicon-16-v2.png","favicon-32-v2.png","apple-touch-icon-v2.png"):
+    assert (root/"desktop-assets"/icon).is_file() and icon in s
 assert "Sitemap: https://pmaxey.com/sitemap.xml" in (root/"robots.txt").read_text()
 assert "<loc>https://pmaxey.com/</loc>" in (root/"sitemap.xml").read_text()
 for path in sorted(paths): assert (root/path).is_file(),f"Missing asset: {path}"
