@@ -1,0 +1,13 @@
+title: Paul Maxey
+description: An interactive late-90s personal desktop and project hub.
+url: "https://pmaxey.com"
+baseurl: ""
+lang: en
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - docs/
+  - scripts/
+  - .github/
+  - .gitignore

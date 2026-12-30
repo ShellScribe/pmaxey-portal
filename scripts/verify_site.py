@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Validate the emitted static page and intentional favorite-load behavior."""
+from pathlib import Path
+from html.parser import HTMLParser
+import re, sys
+root=Path(sys.argv[1] if len(sys.argv)>1 else "_site")
+s=(root/"index.html").read_text()
+class Parser(HTMLParser):
+    def __init__(self): super().__init__(); self.local=[]; self.frames=[]; self.ids=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if "id" in a: self.ids.append(a["id"])
+        for k in ("src","href"):
+            if a.get(k,"").startswith("assets/"): self.local.append(a[k])
+        if tag=="iframe": self.frames.append(a)
+p=Parser(); p.feed(s)
+paths=set(p.local+re.findall(r"url\(['\"]?(assets/[^)'\"]+)",s))
+assert len(p.ids)==len(set(p.ids)), "Duplicate IDs"
+assert len(p.frames)==1 and p.frames[0]["src"]=="about:blank", "Must not auto-load a site"
+assert p.frames[0].get("referrerpolicy")=="no-referrer"
+assert "allow-top-navigation" not in p.frames[0].get("sandbox","")
+assert "https://skycatcher.space/" in s and 'id="fav-sky"' in s
+assert 'id="phone-sky"' in s and 'id="about"' in s
+for path in sorted(paths): assert (root/path).is_file(),f"Missing asset: {path}"
+assert not any(x.suffix.lower() in (".wav",".mp3",".ogg",".mid",".exe") for x in root.rglob("*")),"Unexpected soundtrack/installer"
+assert not (root/"docs").exists() and not (root/"scripts").exists(),"Private docs leaked"
+print(f"PASS: static HTML, {len(paths)} local assets, blank initial iframe, Favorites, mobile controls, credits; no audio/installers")
